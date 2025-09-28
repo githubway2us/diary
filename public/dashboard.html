@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>📖 Dashboard - Colorful Diary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* ------------------------------------- */
+    /* CSS ทั่วไป (คงเดิม) */
+    /* ------------------------------------- */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #000;
+      color: #e7e9ea;
+      line-height: 1.5;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      color: #e7e9ea;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      font-size: 16px;
+      color: #e7e9ea;
+      font-weight: 600;
+      margin: 15px 0 10px;
+    }
+
+    .back-btn, .menu-item { /* เพิ่ม .menu-item เพื่อจัดรูปแบบลิงก์เมนู */
+      display: inline-block;
+      background: #1a1a1a;
+      color: #1d9bf0;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease;
+      margin: 4px; /* เพิ่มระยะห่างระหว่างปุ่มเมนู */
+    }
+
+    .back-btn:hover, .menu-item:hover {
+      background: #333;
+    }
+
+    #diaryDetail {
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+
+    #diaryDetail > div {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      position: relative; /* สำหรับปุ่มสลับโหมด */
+    }
+
+    #diaryDetail .content {
+      margin: 15px 0;
+      padding: 15px;
+      background: #222;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    #diaryDetail p {
+      font-size: 14px;
+      color: #71767b;
+      margin: 10px 0;
+    }
+
+    #diaryDetail button {
+      background: #1d9bf0;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+      margin-top: 10px;
+    }
+
+    #diaryDetail button:hover {
+      background: #1a8cd8;
+      transform: scale(1.02);
+    }
+    
+    /* ปุ่มใหม่สำหรับโหมดอ่าน */
+    #readingModeToggle {
+        background: #333;
+        color: #fff;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 10px;
+        font-weight: 500;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        margin-left: 10px;
+    }
+    #readingModeToggle:hover {
+        background: #555;
+    }
+    
+    /* ------------------------------------- */
+    /* CSS สำหรับโหมดอ่าน (Reading Mode) */
+    /* ------------------------------------- */
+    .reading-mode body {
+        background: #fdf6e3; /* สีพื้นหลังอ่อนโยน (Sepia/Paper-like) */
+        color: #586e75; /* สีตัวอักษรเข้ม */
+    }
+
+    .reading-mode #diaryDetail > div {
+        background: #fff; /* พื้นหลังเนื้อหาเป็นสีขาว */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .reading-mode #diaryDetail h2,
+    .reading-mode #diaryDetail h3 {
+        color: #2a2a2a; /* หัวข้อเข้มขึ้น */
+    }
+
+    .reading-mode #diaryDetail .content {
+        background: #fff; /* ลบพื้นหลังเข้มของเนื้อหา */
+        padding: 25px; /* เพิ่ม Padding ให้หายใจ */
+        font-size: 16px; /* เพิ่มขนาดตัวอักษร */
+        line-height: 1.8; /* เพิ่มระยะบรรทัด */
+        max-width: 650px; /* จำกัดความกว้างเนื้อหาให้อ่านง่าย */
+        margin-left: auto;
+        margin-right: auto;
+        color: #2a2a2a; /* สีตัวอักษรเนื้อหา */
+    }
+
+    .reading-mode #diaryDetail p {
+        color: #777; /* สีตัวอักษร P อ่อนลง */
+    }
+
+    /* ซ่อนองค์ประกอบที่ไม่จำเป็นในโหมดอ่าน */
+    .reading-mode h1,
+    .reading-mode p:not(.content p), /* ซ่อน P ทั่วไป ยกเว้น P ในเนื้อหา */
+    .reading-mode .back-btn,
+    .reading-mode .menu-item,
+    .reading-mode #transactionHistory,
+    .reading-mode #buyButtonContainer { /* ซ่อนปุ่มซื้อและประวัติธุรกรรม */
+        display: none !important;
+    }
+    
+    .reading-mode #readingModeToggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: #1d9bf0;
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .reading-mode #readingModeToggle:hover {
+        background: #1a8cd8;
+    }
+
+    /* ------------------------------------- */
+    /* CSS ส่วนประวัติธุรกรรม (คงเดิม) */
+    /* ------------------------------------- */
+    #transactionHistory {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    #transactionHistory ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    #transactionHistory li {
+      background: #1a1a1a;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      color: #e7e9ea;
+    }
+
+    #transactionHistory li strong {
+      color: #1d9bf0;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 24px; }
+      #diaryDetail > div { padding: 15px; }
+      #diaryDetail .content { font-size: 13px; }
+      #transactionHistory li { font-size: 12px; }
+      
+      .reading-mode #diaryDetail .content {
+          font-size: 15px; /* ปรับขนาดตัวอักษรสำหรับมือถือในโหมดอ่าน */
+          padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>📖 รายละเอียดไดอารี่</h1>
+  <p style="text-align: center;">
+      <a href="menu.html" class="back-btn">🏠 กลับหน้าหลัก</a>
+      <a href="create.html" class="menu-item">✍️ เขียนไดอารี่ใหม่</a>
+      <a href="board.html" class="menu-item">📚 ดูบอร์ดไดอารี่สาธารณะ</a>
+      <a href="my-collection.html" class="menu-item">💝 คลังไดอารี่ของฉัน</a>
+      <a href="dashboard-overview.html" class="menu-item">📊 แดชบอร์ด</a>
+  </p>
+  
+  <button id="readingModeToggle" onclick="toggleReadingMode()">🌙 เปิดโหมดอ่าน</button>
+
+  <div id="diaryDetail"></div>
+  <div id="transactionHistory"></div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const diaryId = urlParams.get('diaryId');
+
+    const userId = localStorage.getItem('diaryUserId');
+    const username = localStorage.getItem('diaryUsername');
+
+    if (!userId) {
+      alert("กรุณาเข้าสู่ระบบก่อน!");
+      window.location.href = 'index.html';
+    }
+
+    /* ------------------------------------- */
+    /* ฟังก์ชันใหม่: สลับโหมดอ่าน */
+    /* ------------------------------------- */
+    function toggleReadingMode() {
+        const body = document.body;
+        const toggleButton = document.getElementById('readingModeToggle');
+        
+        body.classList.toggle('reading-mode');
+
+        if (body.classList.contains('reading-mode')) {
+            toggleButton.textContent = '☀️ ปิดโหมดอ่าน';
+            // ซ่อนปุ่ม "ซื้อเดี๋ยวนี้" ชั่วคราวในโหมดอ่าน
+            const buyBtnContainer = document.getElementById('buyButtonContainer');
+            if (buyBtnContainer) buyBtnContainer.style.display = 'none'; 
+        } else {
+            toggleButton.textContent = '🌙 เปิดโหมดอ่าน';
+            // แสดงปุ่ม "ซื้อเดี๋ยวนี้" กลับมา
+            const buyBtnContainer = document.getElementById('buyButtonContainer');
+            if (buyBtnContainer) buyBtnContainer.style.display = 'block';
+        }
+    }
+
+    async function loadDiary() {
+      const res = await fetch(`/api/diaries/public`);
+      const diaries = await res.json();
+      const diary = diaries.find(d => d.id == diaryId);
+      if (!diary) {
+        alert('ไม่พบไดอารี่นี้');
+        return;
+      }
+
+      document.body.style.background = `#000`; // ตั้งค่าพื้นหลังเริ่มต้น
+      
+      const buyButtonHtml = `
+          <div id="buyButtonContainer" style="margin-top: 10px;">
+              <button onclick="buyDiary(${diary.id})">💳 ซื้อเดี๋ยวนี้!</button>
+          </div>
+      `;
+
+      document.getElementById('diaryDetail').innerHTML = `
+        <div>
+          <h2>${diary.title}</h2>
+          <div class="content">
+            ${diary.content}
+          </div>
+          <p><strong>ผู้เขียน:</strong> ${diary.author_name}</p>
+          <p><strong>ประเภท:</strong> ${diary.price_type === 'fixed' ? `ซื้อทันที (${diary.fixed_price} PUK)` : `ประมูล (เริ่ม ${diary.auction_start_price} PUK)`}</p>
+          ${buyButtonHtml}
+        </div>
+      `;
+      loadTransactions();
+    }
+    
+    // ... (ส่วน buyDiary และ loadTransactions ไม่มีการเปลี่ยนแปลง)
+
+    async function buyDiary(id) {
+      const res = await fetch('/api/buy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ buyerId: userId, diaryId: id })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        alert(`✅ ซื้อสำเร็จ! TxHash: ${data.txHash}`);
+        window.location.href = `my-collection.html?tab=bought&newDiaryId=${id}`;
+      } else {
+        alert("❌ " + data.error);
+      }
+    }
+
+    async function loadTransactions() {
+      const res = await fetch(`/api/diary/${diaryId}/transactions`);
+      const txs = await res.json();
+      const hist = document.getElementById('transactionHistory');
+      hist.innerHTML = `
+        <h3>📜 ประวัติธุรกรรม (Mock Blockchain)</h3>
+        <ul>
+          ${txs.map(tx => `
+            <li>
+              <strong>[${tx.type.toUpperCase()}]</strong> 
+              จาก <strong>${tx.from_username}</strong> → ถึง <strong>${tx.to_username}</strong> 
+              | ราคา: ${tx.amount_puk} PUK 
+              | เวลา: ${new Date(tx.timestamp).toLocaleString()}
+              | Hash: ${tx.tx_hash.substring(0,10)}...
+            </li>
+          `).join('')}
+        </ul>
+      `;
+    }
+
+    loadDiary();
+  </script>
+</body>
+</html>

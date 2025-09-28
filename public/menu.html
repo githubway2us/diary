@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🌈 Colorful Diary — เมนูหลัก</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+
+  /* เปลี่ยนจาก gradient เป็นรูป bg.jpg */
+  background: url('bg.png') no-repeat center center fixed;
+  background-size: cover;
+
+  position: relative;
+}
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Coin center glow */
+#coin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20vw;       /* ขนาดปรับตาม viewport width */
+  max-width: 250px;  /* จำกัดขนาดสูงสุด */
+  min-width: 100px;  /* จำกัดขนาดต่ำสุด */
+  aspect-ratio: 1/1; /* ให้เป็นสี่เหลี่ยมจัตุรัส */
+  transform: translate(-50%, -50%);
+  background: url('coin.png') no-repeat center/contain;
+  z-index: 0;
+  animation: coinGlow 2s infinite alternate;
+}
+@keyframes coinGlow {
+  0% { filter: drop-shadow(0 0 5px #fff); }
+  50% { filter: drop-shadow(0 0 30px #0ff) drop-shadow(0 0 20px #ff0) drop-shadow(0 0 15px #f0f); }
+  100% { filter: drop-shadow(0 0 5px #fff); }
+}
+
+/* Lightning canvas */
+#lightningCanvas {
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events: none;
+  z-index:1;
+}
+
+/* Confetti particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: float 10s linear infinite;
+  z-index:2;
+}
+
+@keyframes float {
+  0% {transform: translateY(0) rotate(0deg);}
+  100% {transform: translateY(-1000px) rotate(360deg);}
+}
+
+.menu {
+  max-width: 90%;
+  width: 400px;
+  margin: 50px auto;
+  background: rgba(255,255,255,0.2); /* เปลี่ยนเป็น 20% */
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+  text-align: center;
+  position: relative;
+  z-index:3;
+  backdrop-filter: blur(10px); /* เพิ่มความเบลอด้านหลัง ให้สวยขึ้น */
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #5a20cb;
+  text-shadow: 0 0 8px #fff, 0 0 12px #ff6bcb, 0 0 20px #a8edea;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% {text-shadow: 0 0 5px #fff, 0 0 10px #ff6bcb, 0 0 15px #a8edea;}
+  100% {text-shadow: 0 0 20px #fff, 0 0 30px #ff6bcb, 0 0 40px #a8edea;}
+}
+
+.user-info {
+  margin-bottom: 25px;
+  font-size: 1rem;
+  color: #555;
+  animation: fadeIn 2s ease forwards;
+}
+@keyframes fadeIn {
+  0% {opacity: 0; transform: translateY(-20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+.menu-item {
+  display: block;
+  background: linear-gradient(135deg, #ff6bcb, #ffb86c);
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  margin: 12px 0;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.menu-item::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0; left: -100%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-20deg);
+  transition: all 0.5s;
+}
+.menu-item:hover::after {
+  left: 100%;
+}
+.menu-item:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.logout {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6bcb, #ffb86c, #ff6bcb);
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.logout::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255,255,255,0.3);
+  transform: rotate(45deg) scale(0);
+  transition: all 0.5s ease;
+  border-radius: 50%;
+}
+
+.logout:hover::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.logout:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  background: linear-gradient(135deg, #ffb86c, #ff6bcb, #ffb86c);
+}
+.coin-wrapper .coin {
+  width: 100vw;
+  max-width: 220px;
+  min-width: 60px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+@media(max-width:500px){
+  .menu {padding:25px 15px;}
+  h1 {font-size:1.5rem;}
+  .menu-item {font-size:0.95rem; padding:12px 15px;}
+  .user-info {font-size:0.9rem;}
+}
+
+/* Minesweeper grid */
+#mineGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 40px);
+  gap: 3px;
+  margin-top: 10px;
+  justify-content: center;
+}
+#mineGrid .cell {
+  width: 40px; height: 40px;
+  background: #ddd;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  user-select: none;
+  transition: all 0.2s;
+}
+#mineGrid .cell.revealed {
+  background: #fff;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+  cursor: default;
+}
+#mineGrid .cell.bomb {
+  background: #ff4d4d;
+  color: #fff;
+}
+#mineGrid .cell.flagged {
+  color: #ff9800;
+}
+
+#minesweeperContainer {
+  text-align: center;
+  margin-bottom: 30px;
+  z-index:3;
+  position: relative;
+  color:#222;
+}
+#mineInfo { margin-top: 5px; font-weight:bold; }
+input[type=number]{ border-radius:5px; border:1px solid #ccc; padding:3px 5px; }
+button { border:none; border-radius:5px; padding:5px 10px; cursor:pointer; }  </style>
+
+
+</head>
+<body>
+  <div id="minesweeperContainer">
+    <h2>🎮 มินิเกมระเบิด (Minesweeper)</h2>
+    <div>
+      ระบุจำนวนระเบิด: 
+      <input type="number" id="bombCount" value="10" min="1" max="50">
+      <button id="startGameBtn">เริ่มเกม</button>
+      ⏰ <span id="timerDisplay">00:00</span>
+    </div>
+    <div id="mineInfo">🔲 คลิกเซลเพื่อเปิด หรือกด Shift+คลิกเพื่อทำเครื่องหมาย</div>
+    <div id="mineGrid"></div>
+  </div>
+
+  <div id="coin"></div>
+  <canvas id="lightningCanvas"></canvas>
+
+  <div class="menu">
+    <h1>🎉 ยินดีต้อนรับสู่ Colorful Diary</h1>
+    <div class="user-info">
+      สวัสดี, <strong id="usernameDisplay">-</strong> (UserID: <span id="userIdDisplay">-</span>)<br>
+      💰 เหรียญ PUK ของคุณ: <strong id="pukDisplay">กำลังโหลด...</strong>
+    </div>
+
+    <a href="create.html" class="menu-item">✍️ เขียนไดอารี่ใหม่</a>
+    <a href="board.html" class="menu-item">📚 ดูบอร์ดไดอารี่สาธารณะ</a>
+    <a href="my-collection.html" class="menu-item">💝 คลังไดอารี่ของฉัน</a>
+    <a href="dashboard-overview.html" class="menu-item">📊 แดชบอร์ด</a>
+    <div class="logout" onclick="logout()">ออกจากระบบ</div>
+  </div>
+
+  <script>
+    const userId = localStorage.getItem('diaryUserId');
+    const username = localStorage.getItem('diaryUsername');
+    if (!userId) {
+      alert("กรุณาเข้าสู่ระบบก่อน!");
+      window.location.href = 'index.html';
+    }
+    document.getElementById('usernameDisplay').innerText = username || 'ไม่ระบุ';
+    document.getElementById('userIdDisplay').innerText = userId;
+
+    function logout() {
+      localStorage.removeItem('diaryUserId');
+      localStorage.removeItem('diaryUsername');
+      window.location.href = 'index.html';
+    }
+
+    async function loadUserPUK() {
+      try {
+        console.log(`Fetching PUK balance: http://localhost:3100/api/user/${userId}/balance`);
+        const res = await fetch(`http://localhost:3100/api/user/${userId}/balance`);
+        if (!res.ok) {
+          throw new Error(`HTTP error ${res.status}: ${res.statusText}`);
+        }
+        const contentType = res.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+          const text = await res.text();
+          console.error('Non-JSON response:', text);
+          throw new Error('Received non-JSON response from server');
+        }
+        const data = await res.json();
+        document.getElementById('pukDisplay').innerText = data.puk.toLocaleString();
+      } catch (error) {
+        console.error('Error loading PUK balance:', error);
+        document.getElementById('pukDisplay').innerText = 'เกิดข้อผิดพลาด';
+      }
+    }
+    loadUserPUK();
+
+    // Confetti
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      const s = Math.random() * 6 + 3;
+      p.style.width = s + 'px';
+      p.style.height = s + 'px';
+      p.style.background = '#1d9bf0';
+      p.style.left = Math.random() * window.innerWidth + 'px';
+      p.style.top = Math.random() * window.innerHeight + 'px';
+      p.style.animationDuration = (8 + Math.random() * 8) + 's';
+      document.body.appendChild(p);
+    }
+
+    // Lightning canvas
+    const canvas = document.getElementById('lightningCanvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+
+    function drawLightning() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < 2; i++) {
+        const startX = Math.random() * canvas.width;
+        const startY = 0;
+        let x = startX, y = startY;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        for (let j = 0; j < 10; j++) {
+          x += Math.random() * 20 - 10;
+          y += Math.random() * 15 + 8;
+          ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(29,155,240,0.5)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    setInterval(drawLightning, 300 + Math.random() * 300);
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // Minesweeper Game
+    const mineGrid = document.getElementById('mineGrid');
+    const startBtn = document.getElementById('startGameBtn');
+    const bombInput = document.getElementById('bombCount');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const mineInfo = document.getElementById('mineInfo');
+
+    let grid = [], rows = 8, cols = 8, bombCount = 10, timer = null, seconds = 0, hasWon = false;
+
+    startBtn.addEventListener('click', () => {
+      bombCount = parseInt(bombInput.value) || 10;
+      seconds = 0;
+      hasWon = false;
+      clearInterval(timer);
+      timerDisplay.innerText = '00:00';
+      mineInfo.innerHTML = '🔲 คลิกเซลเพื่อเปิด หรือกด Shift+คลิกเพื่อทำเครื่องหมาย';
+      initGrid();
+    });
+
+    function initGrid() {
+      grid = [];
+      mineGrid.innerHTML = '';
+      mineGrid.style.gridTemplateColumns = `repeat(${cols}, 40px)`;
+
+      for (let r = 0; r < rows; r++) {
+        grid[r] = [];
+        for (let c = 0; c < cols; c++) {
+          const cell = document.createElement('div');
+          cell.classList.add('cell');
+          cell.dataset.row = r;
+          cell.dataset.col = c;
+          cell.addEventListener('click', handleClick);
+          cell.addEventListener('contextmenu', e => { e.preventDefault(); handleFlag(cell); });
+          mineGrid.appendChild(cell);
+          grid[r][c] = { cell: cell, bomb: false, revealed: false, flagged: false, adjacent: 0 };
+        }
+      }
+
+      let placed = 0;
+      while (placed < bombCount) {
+        let r = Math.floor(Math.random() * rows);
+        let c = Math.floor(Math.random() * cols);
+        if (!grid[r][c].bomb) {
+          grid[r][c].bomb = true;
+          placed++;
+        }
+      }
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (grid[r][c].bomb) continue;
+          let count = 0;
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              let nr = r + dr, nc = c + dc;
+              if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc].bomb) count++;
+            }
+          }
+          grid[r][c].adjacent = count;
+        }
+      }
+
+      timer = setInterval(() => {
+        seconds++;
+        let m = Math.floor(seconds / 60), s = seconds % 60;
+        timerDisplay.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    function handleClick(e) {
+      if (hasWon) return;
+      const r = parseInt(this.dataset.row);
+      const c = parseInt(this.dataset.col);
+      revealCell(r, c);
+    }
+
+    function handleFlag(cell) {
+      if (hasWon) return;
+      const r = parseInt(cell.dataset.row);
+      const c = parseInt(cell.dataset.col);
+      if (grid[r][c].revealed) return;
+      grid[r][c].flagged = !grid[r][c].flagged;
+      cell.classList.toggle('flagged');
+      cell.innerText = grid[r][c].flagged ? '🚩' : '';
+    }
+
+    function revealCell(r, c) {
+      const cellObj = grid[r][c];
+      if (cellObj.revealed || cellObj.flagged) return;
+      cellObj.revealed = true;
+      cellObj.cell.classList.add('revealed');
+
+      if (cellObj.bomb) {
+        cellObj.cell.classList.add('bomb');
+        cellObj.cell.innerText = '💣';
+        clearInterval(timer);
+        mineInfo.innerHTML = '<div class="win-message" style="background: #d32f2f;">💥 ระเบิด! คุณแพ้!</div>';
+        revealAllBombs();
+        return;
+      }
+
+      if (cellObj.adjacent > 0) {
+        cellObj.cell.innerText = cellObj.adjacent;
+      } else {
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            let nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) revealCell(nr, nc);
+          }
+        }
+      }
+
+      checkWin();
+    }
+
+    function revealAllBombs() {
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (grid[r][c].bomb) {
+            grid[r][c].cell.classList.add('bomb');
+            grid[r][c].cell.innerText = '💣';
+          }
+        }
+      }
+    }
+
+    async function awardPUKCoins(amount) {
+      try {
+        console.log(`Sending PUK award request: http://localhost:3100/api/user/${userId}/add-puk, amount: ${amount}`);
+        const res = await fetch(`http://localhost:3000/api/user/${userId}/add-puk`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount })
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP error ${res.status}: ${res.statusText}`);
+        }
+        const contentType = res.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+          const text = await res.text();
+          console.error('Non-JSON response:', text);
+          throw new Error('Received non-JSON response from server');
+        }
+        const data = await res.json();
+        if (data.success) {
+          await loadUserPUK(); // Refresh balance
+          mineInfo.innerHTML = `<div class="win-message">🎉 ชนะ! คุณได้รับ ${amount} PUK!</div>`;
+          setTimeout(() => {
+            mineInfo.innerHTML = '🔲 คลิกเซลเพื่อเปิด หรือกด Shift+คลิกเพื่อทำเครื่องหมาย';
+          }, 5000);
+        } else {
+          console.error('Backend error:', data.message);
+          mineInfo.innerHTML = `<div class="win-message" style="background: #d32f2f;">⚠️ ไม่สามารถเพิ่ม PUK: ${data.message}</div>`;
+          setTimeout(() => {
+            mineInfo.innerHTML = '🔲 คลิกเซลเพื่อเปิด หรือกด Shift+คลิกเพื่อทำเครื่องหมาย';
+          }, 5000);
+        }
+      } catch (error) {
+        console.error('Error awarding PUK:', error);
+        mineInfo.innerHTML = `<div class="win-message" style="background: #d32f2f;">⚠️ เกิดข้อผิดพลาด: ${error.message}</div>`;
+        setTimeout(() => {
+          mineInfo.innerHTML = '🔲 คลิกเซลเพื่อเปิด หรือกด Shift+คลิกเพื่อทำเครื่องหมาย';
+        }, 5000);
+      }
+    }
+
+    function checkWin() {
+      if (hasWon) return;
+      let safeCells = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (!grid[r][c].bomb && grid[r][c].revealed) safeCells++;
+        }
+      }
+      if (safeCells === rows * cols - bombCount) {
+        clearInterval(timer);
+        hasWon = true;
+        mineInfo.innerText = '🎉 ชนะ! คุณปลอดภัยทั้งหมด!';
+        awardPUKCoins(1000); // Award 1000 PUK on win
+      }
+    }
+  </script>
+</body>
+</html>

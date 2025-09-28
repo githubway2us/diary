@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>📚 แผงหนังสือไดอารี่ — Colorful Diary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      padding: 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .puk-box {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #1a1a1a;
+      padding: 8px 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      z-index: 100;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e7e9ea;
+    }
+
+    h1 {
+      color: #fff;
+      text-align: center;
+      font-size: 28px;
+      margin: 20px 0;
+      font-weight: 700;
+    }
+
+    .menu {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .menu-item {
+      color: #1d9bf0;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 16px;
+      margin: 0 5px;
+      border-radius: 20px;
+      transition: background 0.2s ease;
+    }
+
+    .menu-item:hover {
+      background: #1a1a1a;
+    }
+
+    /* แถบควบคุม */
+    .controls {
+      background: #1a1a1a;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controls label {
+      font-weight: 600;
+      color: #e7e9ea;
+      font-size: 14px;
+    }
+
+    .controls select, .controls input {
+      padding: 8px 12px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #222;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .controls select:focus, .controls input:focus {
+      border-color: #1d9bf0;
+    }
+
+    .controls input[type="text"] {
+      width: 180px;
+    }
+
+    /* บอร์ดไดอารี่ */
+    #diaryBoard {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .diary-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .diary-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    /* Cover */
+    .diary-cover {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px 12px 0 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #333;
+    }
+
+    .cover-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .diary-card:hover .cover-image {
+      transform: scale(1.03);
+    }
+
+    .diary-info {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .diary-info h3 {
+      margin: 0 0 8px 0;
+      color: #e7e9ea;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .diary-info p {
+      margin: 4px 0;
+      font-size: 13px;
+      color: #71767b;
+    }
+
+    .buy-btn {
+      background: #1d9bf0;
+      color: #fff;
+      border: none;
+      padding: 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: auto;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      background: #1a8cd8;
+      transform: scale(1.02);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      #diaryBoard {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+      }
+      .diary-cover {
+        height: 140px;
+      }
+      .controls input[type="text"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="puk-box">
+    💰 PUK: <strong id="pukDisplay">...</strong>
+  </div>
+
+  <h1>📚 แผงหนังสือไดอารี่</h1>
+  <div class="menu">
+    <a href="create.html" class="menu-item">✍️ เขียนไดอารี่ใหม่</a>
+    <a href="board.html" class="menu-item">📚 ดูบอร์ดไดอารี่สาธารณะ</a>
+    <a href="my-collection.html" class="menu-item">💝 คลังไดอารี่ของฉัน</a>
+    <a href="dashboard-overview.html" class="menu-item">📊 แดชบอร์ด</a>
+  </div>
+
+  <!-- แถบควบคุม -->
+  <div class="controls">
+    <label>🔍 ค้นหา:</label>
+    <input type="text" id="searchInput" placeholder="พิมพ์ชื่อไดอารี่..." oninput="filterDiaries()">
+
+    <label>🏷️ ประเภท:</label>
+    <select id="typeFilter" onchange="filterDiaries()">
+      <option value="all">ทั้งหมด</option>
+      <option value="fixed">ซื้อทันที</option>
+      <option value="auction">ประมูล</option>
+    </select>
+
+    <label>📊 เรียงตาม:</label>
+    <select id="sortSelect" onchange="filterDiaries()">
+      <option value="newest">ใหม่ล่าสุด</option>
+      <option value="oldest">เก่าที่สุด</option>
+      <option value="price-low">ราคาต่ำ→สูง</option>
+      <option value="price-high">ราคาสูง→ต่ำ</option>
+    </select>
+  </div>
+
+  <!-- บอร์ดไดอารี่ -->
+  <div id="diaryBoard"></div>
+
+  <script>
+    const userId = localStorage.getItem('diaryUserId');
+    if (!userId) {
+      alert("กรุณาเข้าสู่ระบบก่อน!");
+      window.location.href = 'index.html';
+    }
+
+    let allDiaries = [];
+
+    async function loadUserPUK() {
+      const res = await fetch(`/api/user/${userId}/balance`);
+      const data = await res.json();
+      document.getElementById('pukDisplay').innerText = data.puk.toLocaleString();
+    }
+
+    async function loadDiaries() {
+      const res = await fetch('/api/diaries/public');
+      allDiaries = await res.json();
+      filterDiaries();
+    }
+
+    function filterDiaries() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const typeFilter = document.getElementById('typeFilter').value;
+      const sortOption = document.getElementById('sortSelect').value;
+
+      let filtered = allDiaries.filter(d => {
+        const matchesSearch = d.title.toLowerCase().includes(searchTerm);
+        const matchesType = typeFilter === 'all' || d.price_type === typeFilter;
+        return matchesSearch && matchesType;
+      });
+
+      filtered.sort((a,b) => {
+        switch(sortOption) {
+          case 'oldest':
+            return new Date(a.created_at) - new Date(b.created_at);
+          case 'price-low':
+            return (a.fixed_price || a.auction_start_price) - (b.fixed_price || b.auction_start_price);
+          case 'price-high':
+            return (b.fixed_price || b.auction_start_price) - (a.fixed_price || a.auction_start_price);
+          case 'newest':
+          default:
+            return new Date(b.created_at) - new Date(a.created_at);
+        }
+      });
+
+      const board = document.getElementById('diaryBoard');
+      board.innerHTML = filtered.length === 0
+        ? `<p style="text-align:center; grid-column:1/-1; color:#71767b; padding:40px; font-size:16px;">ไม่พบไดอารี่ที่ค้นหา</p>`
+        : filtered.map(d => {
+            let coverImage = '';
+            const imgMatch = d.content.match(/<img[^>]+src="([^">]+)"/);
+            if(imgMatch && imgMatch[1]) coverImage = imgMatch[1];
+
+            return `
+              <div class="diary-card">
+                <div class="diary-cover">
+                  ${coverImage ? `<img src="${coverImage}" class="cover-image">` : '📖'}
+                </div>
+                <div class="diary-info">
+                  <h3>${d.title}</h3>
+                  <p>✍️ โดย: ${d.author_name}</p>
+                  <p>💎 ${d.price_type==='fixed' ? `ซื้อทันที (${d.fixed_price} PUK)` : `ประมูล (เริ่ม ${d.auction_start_price} PUK)`}</p>
+                  <p>📅 ${new Date(d.created_at).toLocaleDateString('th-TH')}</p>
+                </div>
+                <button class="buy-btn" onclick="viewDiary(${d.id})">ดู / ซื้อ</button>
+              </div>
+            `;
+          }).join('');
+    }
+
+    function viewDiary(id) {
+      window.location.href = `dashboard.html?diaryId=${id}`;
+    }
+
+    loadUserPUK();
+    loadDiaries();
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>✍️ เขียนไดอารี่ — Colorful Diary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #000;
+      color: #e7e9ea;
+      line-height: 1.5;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      gap: 10px;
+      font-size: 14px;
+      align-items: center;
+    }
+
+    .top-bar a {
+      color: #1d9bf0;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+    }
+
+    .top-bar a:hover {
+      background: #1a1a1a;
+    }
+
+    .menu-item {
+      font-weight: 600;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #222;
+      color: #fff;
+      font-size: 14px;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus {
+      border-color: #1d9bf0;
+    }
+
+    #editor-toolbar {
+      background: #1a1a1a;
+      padding: 10px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      justify-content: center;
+    }
+
+    #editor-toolbar button {
+      padding: 6px 12px;
+      border: 1px solid #333;
+      background: #222;
+      color: #e7e9ea;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    #editor-toolbar button:hover {
+      background: #333;
+      transform: scale(1.02);
+    }
+
+    #content-editor {
+      width: 100%;
+      min-height: 250px;
+      padding: 12px;
+      border: 1px solid #333;
+      border-radius: 12px;
+      background: #fff; /* เริ่มต้นพื้นสีขาว */
+      color: #000;      /* ตัวอักษรสีดำ */
+      font-size: 14px;
+      line-height: 1.5;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    #content-editor:empty:before {
+      content: 'เริ่มเขียนความรู้สึกของคุณที่นี่...';
+      color: #71767b;
+    }
+
+    .theme-option {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin: 0 4px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .theme-option.selected {
+      border-color: #1d9bf0;
+    }
+
+    button.save-btn {
+      margin-top: 15px;
+      background: #1d9bf0;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    button.save-btn:hover {
+      background: #1a8cd8;
+      transform: scale(1.02);
+    }
+
+    .settings-section {
+      margin-top: 20px;
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    .settings-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #e7e9ea;
+    }
+
+    .settings-section label {
+      font-size: 14px;
+      color: #e7e9ea;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+      accent-color: #1d9bf0;
+      margin-right: 8px;
+    }
+
+    #saveResult {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #71767b;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 24px; }
+      #editor-toolbar button { font-size: 12px; padding: 5px 8px; }
+      #content-editor { min-height: 200px; }
+      .top-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <h1>✍️ เขียนไดอารี่</h1>
+
+  <div class="top-bar">
+    <div>
+      <a href="menu.html" style="background: #1a1a1a; color: #1d9bf0;">🏠 กลับหน้าหลัก</a>
+      <a href="create.html" class="menu-item">✍️ เขียนไดอารี่ใหม่</a>
+      <a href="board.html" class="menu-item">📚 ดูบอร์ดไดอารี่สาธารณะ</a>
+      <a href="my-collection.html" class="menu-item">💝 คลังไดอารี่ของฉัน</a>
+      <a href="dashboard-overview.html" class="menu-item">📊 แดชบอร์ด</a>
+    </div>
+    <div>
+      กำลังเขียนในนาม: <strong id="usernameDisplay">-</strong> (UserID: <span id="userIdDisplay">-</span>)
+    </div>
+    <div>
+      💰 เหรียญ PUK: <strong id="pukDisplay">กำลังโหลด...</strong>
+    </div>
+  </div>
+
+  <label>ชื่อไดอารี่:</label>
+  <input type="text" id="title" placeholder="เช่น 'วันที่ฉันเจอรุ้งกินน้ำ'">
+
+  <div>
+    <label>🎨 เลือกธีมสี:</label>
+    <div id="themeSelector">
+      <div class="theme-option selected" style="background:#1d9bf0" data-color="#1d9bf0"></div>
+      <div class="theme-option" style="background:#71767b" data-color="#71767b"></div>
+      <div class="theme-option" style="background:#f91880" data-color="#f91880"></div>
+      <div class="theme-option" style="background:#00ba7c" data-color="#00ba7c"></div>
+      <div class="theme-option" style="background:#9854cb" data-color="#9854cb"></div>
+    </div>
+  </div>
+
+  <div id="editor-toolbar">
+    <button onclick="formatText('bold')">ตัวหนา</button>
+    <button onclick="formatText('italic')">ตัวเอียง</button>
+    <button onclick="formatText('underline')">ขีดเส้นใต้</button>
+    <button onclick="formatText('h2')">หัวข้อ H2</button>
+    <button onclick="formatText('h3')">หัวข้อ H3</button>
+    <button onclick="insertImage()">🖼️ แทรกรูป</button>
+    <button onclick="insertEmoji()">😊 อีโมจิ</button>
+  </div>
+
+  <div id="content-editor" contenteditable="true"></div>
+
+  <!-- ฉากพี่ขาว -->
+  <div class="settings-section">
+    <h3>🎬 ฉากพี่ขาว</h3>
+    <div id="sceneSelector" style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="scene-btn" data-scene="✨ สวนดอกไม้สวยๆ ✨">สวนดอกไม้</button>
+      <button class="scene-btn" data-scene="🌙 คืนเดือนเพ็ญ สงบ ✨">คืนเดือนเพ็ญ</button>
+      <button class="scene-btn" data-scene="🌈 ท้องฟ้าสีรุ้ง สดใส 💖">ท้องฟ้าสีรุ้ง</button>
+      <button class="scene-btn" data-scene="☕ คาเฟ่ยามเช้า สบายๆ 🍰">คาเฟ่ยามเช้า</button>
+    </div>
+  </div>
+
+  <!-- ตั้งค่าการเผยแพร่และขาย -->
+  <div class="settings-section">
+    <h3>⚙️ ตั้งค่าการเผยแพร่และการขาย</h3>
+    <label><input type="checkbox" id="isPublic"> เผยแพร่สู่สาธารณะ (แสดงบนบอร์ดใหญ่)</label><br><br>
+
+    <label>ประเภทการขาย:</label><br>
+    <input type="radio" name="priceType" value="fixed" id="fixed" checked> <label for="fixed">ซื้อทันที</label>
+    <input type="radio" name="priceType" value="auction" id="auction"> <label for="auction">ประมูล</label><br><br>
+
+    <div id="fixedPriceSection">
+      <label>ราคา (PUK):</label>
+      <input type="number" id="fixedPrice" value="100" min="1">
+    </div>
+
+    <div id="auctionSection" style="display:none">
+      <label>ราคาเริ่มต้น (PUK):</label>
+      <input type="number" id="auctionStartPrice" value="50" min="1"><br><br>
+      <label>ระยะเวลาประมูล (ชั่วโมง):</label>
+      <input type="number" id="auctionDurationHours" value="24" min="1" max="168">
+    </div>
+
+    <button class="save-btn" onclick="saveDiary()">💾 บันทึกและเผยแพร่ไดอารี่</button>
+    <p id="saveResult"></p>
+  </div>
+
+  <script>
+    const userId = localStorage.getItem('diaryUserId');
+    const username = localStorage.getItem('diaryUsername');
+
+    if(!userId){ alert("กรุณาเข้าสู่ระบบก่อน!"); window.location.href='index.html'; }
+
+    document.getElementById('usernameDisplay').innerText = username || 'ไม่ระบุ';
+    document.getElementById('userIdDisplay').innerText = userId;
+
+    async function loadUserPUK(){
+      const res = await fetch(`/api/user/${userId}/balance`);
+      const data = await res.json();
+      document.getElementById('pukDisplay').innerText = data.puk.toLocaleString();
+    }
+
+    document.querySelectorAll('.theme-option').forEach(el => {
+      el.addEventListener('click', function(){
+        document.querySelectorAll('.theme-option').forEach(e=>e.classList.remove('selected'));
+        this.classList.add('selected');
+        document.getElementById('content-editor').style.backgroundColor = this.dataset.color + '33';
+      });
+    });
+
+    document.getElementById('fixed').addEventListener('change', togglePriceSection);
+    document.getElementById('auction').addEventListener('change', togglePriceSection);
+    function togglePriceSection(){
+      if(document.getElementById('fixed').checked){
+        document.getElementById('fixedPriceSection').style.display='block';
+        document.getElementById('auctionSection').style.display='none';
+      } else {
+        document.getElementById('fixedPriceSection').style.display='none';
+        document.getElementById('auctionSection').style.display='block';
+      }
+    }
+
+    function formatText(command){
+      document.execCommand(command,false,null);
+      document.getElementById('content-editor').focus();
+    }
+
+    async function insertImage(){
+      const input=document.createElement('input');
+      input.type='file';
+      input.accept='image/*';
+      input.onchange=async(e)=>{
+        const file=e.target.files[0];
+        if(!file) return;
+        const formData=new FormData();
+        formData.append('image',file);
+        const res=await fetch('/api/upload-image',{method:'POST',body:formData});
+        const data=await res.json();
+        if(data.imageUrl){
+          document.execCommand('insertHTML',false,`<img src="${data.imageUrl}" style="max-width:100%; border-radius:10px; margin:10px 0">`);
+        }
+      };
+      input.click();
+    }
+
+    function insertEmoji(){
+      const emojis=['😊','😢','😍','🎉','🌈','💖','✨','🌸','🌙','🦄'];
+      const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+      const span=document.createElement('span');
+      span.innerText=emoji;
+      span.style.position='relative';
+      span.style.display='inline-block';
+      span.style.animation='emojiFly 1s ease-out';
+      document.getElementById('content-editor').appendChild(span);
+    }
+
+    const style=document.createElement('style');
+    style.innerHTML=`@keyframes emojiFly{
+      0%{transform:translateY(0) scale(1); opacity:1;}
+      100%{transform:translateY(-30px) scale(1.2); opacity:0;}
+    }`;
+    document.head.appendChild(style);
+
+    // แทรกฉากพี่ขาว
+    document.querySelectorAll('.scene-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sceneText = btn.dataset.scene;
+        const div = document.createElement('div');
+        div.innerText = sceneText;
+        div.style.padding = '12px';
+        div.style.margin = '10px 0';
+        div.style.background = '#444';
+        div.style.borderRadius = '12px';
+        div.style.color = '#fff';
+        div.style.fontWeight = '600';
+        div.style.textAlign = 'center';
+        div.style.fontSize = '14px';
+        document.getElementById('content-editor').appendChild(div);
+      });
+    });
+
+    async function saveDiary(){
+      const title = document.getElementById('title').value;
+      const content = document.getElementById('content-editor').innerHTML;
+      const isPublic = document.getElementById('isPublic').checked;
+      const priceType = document.querySelector('input[name="priceType"]:checked').value;
+      const fixedPrice = document.getElementById('fixedPrice').value;
+      const auctionStartPrice = document.getElementById('auctionStartPrice').value;
+      const auctionDurationHours = document.getElementById('auctionDurationHours').value;
+      const themeColor = document.querySelector('.theme-option.selected').dataset.color;
+
+      if(!title || !content){ 
+        alert('กรุณากรอกข้อมูลให้ครบ'); 
+        return; 
+      }
+
+      const res = await fetch('/api/create-diary',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          userId,
+          title,
+          content,
+          isPublic,
+          priceType,
+          fixedPrice: priceType==='fixed'? fixedPrice : null,
+          auctionStartPrice: priceType==='auction'? auctionStartPrice : null,
+          auctionDurationHours: priceType==='auction'? auctionDurationHours : null,
+          themeColor
+        })
+      });
+
+      const data = await res.json();
+      if(res.ok){
+        document.getElementById('saveResult').innerText = `✅ บันทึกสำเร็จ! Diary ID: ${data.diaryId}`;
+        document.getElementById('title').value = '';
+        document.getElementById('content-editor').innerHTML = '';
+        document.getElementById('isPublic').checked = false;
+        document.getElementById('fixed').checked = true;
+        togglePriceSection();
+        document.querySelectorAll('.theme-option').forEach(e => e.classList.remove('selected'));
+        document.querySelector('.theme-option').classList.add('selected');
+      } else {
+        document.getElementById('saveResult').innerText = data.error;
+      }
+    }
+
+    loadUserPUK();
+  </script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>💝 คลังไดอารี่ของฉัน — Colorful Diary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1d1e1d, #fff3a3);
+      padding: 20px;
+      font-family: 'Comic Sans MS', cursive;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #5a20cb;
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .user-info {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      gap: 8px;
+    }
+
+    .tab {
+      padding: 8px 18px;
+      background: #ffe6f2;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .tab.active {
+      background: #ff6bcb;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .diary-item {
+      background: #f9f9f9;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 12px 0;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+      border-left: 5px solid #ff6bcb;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .diary-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .diary-content {
+      margin: 10px 0;
+      padding: 12px;
+      background: #fff3f7;
+      border-radius: 10px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .diary-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin: 10px 0;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .diary-meta {
+      font-size: 13px;
+      color: #777;
+      margin: 4px 0;
+    }
+
+    .view-tx, .resell-btn {
+      background: #a8edea;
+      color: #333;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-top: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .view-tx:hover, .resell-btn:hover {
+      background: #5ad9c9;
+      transform: scale(1.05);
+    }
+
+    .tx-history {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 15px;
+      color: #ff6bcb;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* ปุ่มค้นหา */
+    .search-btn {
+      background:#ff6bcb; 
+      color:white; 
+      border:none; 
+      padding:8px 16px; 
+      border-radius:20px; 
+      font-weight:bold; 
+      cursor:pointer;
+      margin:15px 0;
+    }
+
+    /* Modal ทั่วไป */
+    .modal {
+      display:none; 
+      position:fixed; 
+      top:0; left:0; 
+      width:100%; height:100%; 
+      background:rgba(0,0,0,0.5); 
+      z-index:1000; 
+      justify-content:center; 
+      align-items:flex-start; 
+      overflow:auto; 
+      padding-top:50px;
+    }
+
+    .modal-content {
+      background: rgba(255,255,255,0.9); /* โปร่งใส 90% */
+      padding:20px;
+      border-radius:20px; 
+      width:90%; 
+      max-width:500px; 
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* Responsive สำหรับมือถือ */
+    @media(max-width: 600px){
+      body { padding: 10px; }
+      .container { padding: 15px; }
+      h1 { font-size: 24px; }
+      .tab { padding: 6px 12px; font-size: 13px; }
+      .diary-item { padding: 12px; }
+      .diary-content { padding: 10px; font-size: 14px; }
+      .view-tx, .resell-btn { padding: 5px 10px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="menu.html" style="background: #a8edea; color: #333; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">🏠 กลับหน้าหลัก</a>
+      <div class="menu">
+    <a href="create.html" class="menu-item">✍️ เขียนไดอารี่ใหม่</a>
+    <a href="board.html" class="menu-item">📚 ดูบอร์ดไดอารี่สาธารณะ</a>
+    <a href="my-collection.html" class="menu-item">💝 คลังไดอารี่ของฉัน</a>
+    <a href="dashboard-overview.html" class="menu-item">📊 แดชบอร์ด</a>
+
+  </div>
+    <h1>💝 คลังไดอารี่ของฉัน</h1>
+    <div class="user-info">สวัสดี, <strong id="usernameDisplay">-</strong> (UserID: <span id="userIdDisplay">-</span>)</div>
+
+    <!-- ปุ่มค้นหา -->
+    <div style="text-align:center;">
+      <button class="search-btn" onclick="openSearchModal()">🔍 ค้นหาไดอารี่</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" onclick="showTab('written')">✍️ ที่ฉันเขียนเอง</button>
+      <button class="tab" onclick="showTab('bought')">🛒 ที่ฉันซื้อมา</button>
+      <button class="tab" onclick="showTab('all')">🌟 ทั้งหมด</button>
+    </div>
+
+    <div id="collectionAll" class="tab-content"></div>
+    <div id="collectionWritten" class="tab-content"></div>
+    <div id="collectionBought" class="tab-content"></div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="modal">
+    <div class="modal-content">
+      <h3 style="margin-top:0; color:#ff6bcb;">🔍 ค้นหาไดอารี่</h3>
+      <input type="text" id="searchInput" placeholder="พิมพ์ชื่อไดอารี่, ผู้แต่ง หรือสีธีม..." 
+             style="width:100%; padding:10px; border-radius:12px; border:2px solid #ffb6c1; margin-bottom:15px;" 
+             oninput="filterSearchResults()">
+      <div id="searchResults" style="max-height:300px; overflow-y:auto;"></div>
+      <div style="margin-top:20px; text-align:right;">
+        <button onclick="closeSearchModal()" style="background:#ccc; color:#333; border:none; padding:8px 16px; border-radius:20px;">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const defaultTab = urlParams.get('tab') || 'all';
+  const newDiaryId = urlParams.get('newDiaryId');
+
+  const userId = localStorage.getItem('diaryUserId');
+  const username = localStorage.getItem('diaryUsername');
+
+  if (!userId) {
+    alert("กรุณาเข้าสู่ระบบก่อน!");
+    window.location.href = 'index.html';
+  }
+
+  document.getElementById('usernameDisplay').innerText = username || 'ไม่ระบุ';
+  document.getElementById('userIdDisplay').innerText = userId;
+
+  let allDiaries = [];
+
+  async function loadCollection() {
+    const res = await fetch(`/api/user/${userId}/collection`);
+    allDiaries = await res.json();
+    renderDiaries('all');
+    renderDiaries('written');
+    renderDiaries('bought');
+    showTab(defaultTab);
+
+    if (newDiaryId) {
+      setTimeout(() => {
+        const newItem = document.querySelector(`#diary-item-${newDiaryId}`);
+        if (newItem) {
+          newItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          newItem.style.boxShadow = '0 0 0 3px #ff6bcb, 0 0 20px rgba(255,107,203,0.5)';
+          newItem.style.transform = 'scale(1.02)';
+          setTimeout(() => {
+            newItem.style.boxShadow = '0 3px 6px rgba(0,0,0,0.05)';
+            newItem.style.transform = 'scale(1)';
+          }, 3000);
+        }
+      }, 500);
+    }
+  }
+
+  function renderDiaries(tab) {
+    let filtered = [];
+    if (tab === 'written') filtered = allDiaries.filter(d => d.author_id == userId);
+    else if (tab === 'bought') filtered = allDiaries.filter(d => d.current_owner_id == userId && d.author_id != userId);
+    else filtered = allDiaries;
+
+    const container = document.getElementById(`collection${tab.charAt(0).toUpperCase() + tab.slice(1)}`);
+    container.innerHTML = filtered.length === 0
+      ? `<p style="text-align:center; color:#888">ยังไม่มีไดอารี่ในหมวดนี้</p>`
+      : filtered.map(d => `
+        <div id="diary-item-${d.id}" class="diary-item" style="border-left-color: ${d.theme_color};">
+          <h3>${d.title}</h3>
+          <div class="diary-meta">
+            🎨 <span style="color:${d.theme_color}">●</span> | 👤 ${d.author_name} | 💰 ${d.price_type==='fixed'?`ซื้อทันที (${d.fixed_price||'-'} PUK)`:`ประมูล (เริ่ม ${d.auction_start_price||'-'} PUK)`}
+          </div>
+          <div class="diary-content" style="background: ${d.theme_color}22;">${d.content}</div>
+          <button class="view-tx" onclick="toggleTxHistory(${d.id}, this)">📜 ดูประวัติธุรกรรม</button>
+          ${d.current_owner_id==userId?`<button class="resell-btn" onclick="showResellModal(${d.id})">🔁 ขาย/ประมูลต่อ</button>`:''}
+          <div id="tx-${d.id}" class="tx-history" style="display:none;"></div>
+        </div>
+      `).join('');
+  }
+
+  function showTab(tab) {
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    const tabMap = { written: 0, bought: 1, all: 2 };
+    document.querySelectorAll('.tab')[tabMap[tab]]?.classList.add('active');
+    document.getElementById(`collection${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add('active');
+  }
+
+  async function toggleTxHistory(diaryId, button) {
+    const txDiv = document.getElementById(`tx-${diaryId}`);
+    if (txDiv.style.display==='block'){ txDiv.style.display='none'; button.innerText='📜 ดูประวัติธุรกรรม'; return; }
+    const res = await fetch(`/api/diary/${diaryId}/transactions`);
+    const txs = await res.json();
+    txDiv.innerHTML = txs.length===0?'<p>ไม่มีประวัติธุรกรรม</p>': txs.map(tx=>`
+      <div><strong>[${tx.type.toUpperCase()}]</strong> ${tx.from_username} → ${tx.to_username} | ${tx.amount_puk} PUK | ${new Date(tx.timestamp).toLocaleString()} | Hash: <code>${tx.tx_hash.substring(0,12)}...</code></div>
+    `).join('<hr style="margin:5px 0">');
+    txDiv.style.display='block';
+    button.innerText='🔼 ซ่อนประวัติ';
+  }
+
+  // ================= ระบบขายต่อ =================
+  function showResellModal(diaryId) {
+    if (!document.getElementById('resellModal')) {
+      const modalHtml = `
+        <div id="resellModal" class="modal">
+          <div class="modal-content">
+            <h3 style="margin-top:0; color:#ff6bcb;">🔁 ตั้งขาย/ประมูลต่อไดอารี่นี้</h3>
+            <label style="font-weight:bold;">ประเภทการขาย:</label><br>
+            <div style="margin:10px 0;">
+              <input type="radio" name="resellType" value="fixed" id="resellFixed" checked> 
+              <label for="resellFixed">ซื้อทันที</label>
+              <input type="radio" name="resellType" value="auction" id="resellAuction" style="margin-left:15px;"> 
+              <label for="resellAuction">ประมูล</label>
+            </div>
+
+            <div id="resellFixedPriceSection">
+              <label>ราคา (PUK):</label>
+              <input type="number" id="resellFixedPrice" value="100" min="1" style="width:100%; padding:8px; margin:5px 0; border-radius:8px; border:2px solid #ffb6c1">
+            </div>
+
+            <div id="resellAuctionSection" style="display:none">
+              <label>ราคาเริ่มต้น (PUK):</label>
+              <input type="number" id="resellAuctionStartPrice" value="50" min="1" style="width:100%; padding:8px; margin:5px 0; border-radius:8px; border:2px solid #ffb6c1"><br><br>
+              <label>ระยะเวลาประมูล (ชั่วโมง):</label>
+              <input type="number" id="resellAuctionDurationHours" value="24" min="1" max="168" style="width:100%; padding:8px; margin:5px 0; border-radius:8px; border:2px solid #ffb6c1">
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:10px;">
+              <button onclick="submitResell(${diaryId})" style="flex:1; background:#ff6bcb; color:white; border:none; padding:10px; border-radius:20px; font-weight:bold;">💾 ตั้งขาย</button>
+              <button onclick="document.getElementById('resellModal').style.display='none'" style="flex:1; background:#ccc; color:#333; border:none; padding:10px; border-radius:20px;">ยกเลิก</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+      document.getElementById('resellFixed').addEventListener('change', toggleResellPriceSection);
+      document.getElementById('resellAuction').addEventListener('change', toggleResellPriceSection);
+    }
+    document.getElementById('resellModal').style.display = 'flex';
+  }
+
+  function toggleResellPriceSection() {
+    if (document.getElementById('resellFixed').checked) {
+      document.getElementById('resellFixedPriceSection').style.display = 'block';
+      document.getElementById('resellAuctionSection').style.display = 'none';
+    } else {
+      document.getElementById('resellFixedPriceSection').style.display = 'none';
+      document.getElementById('resellAuctionSection').style.display = 'block';
+    }
+  }
+
+  async function submitResell(diaryId) {
+    const priceType = document.querySelector('input[name="resellType"]:checked').value;
+    const fixedPrice = document.getElementById('resellFixedPrice').value;
+    const auctionStartPrice = document.getElementById('resellAuctionStartPrice').value;
+    const auctionDurationHours = document.getElementById('resellAuctionDurationHours').value;
+
+    const res = await fetch('/api/resell', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ownerId: userId,
+        diaryId,
+        priceType,
+        fixedPrice: priceType==='fixed'?fixedPrice:null,
+        auctionStartPrice: priceType==='auction'?auctionStartPrice:null,
+        auctionDurationHours: priceType==='auction'?auctionDurationHours:null
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      alert('ตั้งขายสำเร็จ!');
+      document.getElementById('resellModal').style.display='none';
+      loadCollection();
+    } else alert('เกิดข้อผิดพลาด: '+data.message);
+  }
+
+  // ================= Search =================
+  function openSearchModal() {
+    document.getElementById('searchModal').style.display = 'flex';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '<p style="color:#888; text-align:center;">พิมพ์เพื่อค้นหาไดอารี่...</p>';
+  }
+
+  function closeSearchModal() { document.getElementById('searchModal').style.display = 'none'; }
+
+  function filterSearchResults() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const resultsDiv = document.getElementById('searchResults');
+
+    if (!query) {
+      resultsDiv.innerHTML = '<p style="color:#888; text-align:center;">พิมพ์เพื่อค้นหาไดอารี่...</p>';
+      return;
+    }
+
+    const filtered = allDiaries.filter(d => 
+      (d.title && d.title.toLowerCase().includes(query)) ||
+      (d.author_name && d.author_name.toLowerCase().includes(query)) ||
+      (d.theme_color && d.theme_color.toLowerCase().includes(query))
+    );
+
+    if (filtered.length === 0) {
+      resultsDiv.innerHTML = '<p style="color:#888; text-align:center;">ไม่พบไดอารี่ที่ตรงกับการค้นหา</p>';
+      return;
+    }
+
+    resultsDiv.innerHTML = filtered.map(d => `
+      <div class="diary-item" style="border-left-color: ${d.theme_color}; cursor:pointer;" onclick="goToDiary(${d.id})">
+        <h4>${d.title}</h4>
+        <div class="diary-meta">🎨 <span style="color:${d.theme_color}">●</span> | 👤 ${d.author_name} | 💰 ${d.price_type==='fixed'?`ซื้อทันที (${d.fixed_price||'-'} PUK)`:`ประมูล (เริ่ม ${d.auction_start_price||'-'} PUK)`}</div>
+      </div>
+    `).join('');
+  }
+
+  function goToDiary(diaryId) {
+    closeSearchModal();
+    const item = document.querySelector(`#diary-item-${diaryId}`);
+    if (item) {
+      item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      item.style.boxShadow = '0 0 0 3px #ff6bcb, 0 0 20px rgba(255,107,203,0.5)';
+      item.style.transform = 'scale(1.02)';
+      setTimeout(() => {
+        item.style.boxShadow = '0 3px 6px rgba(0,0,0,0.05)';
+        item.style.transform = 'scale(1)';
+      }, 3000);
+    }
+  }
+
+  loadCollection();
+</script>
+</body>
+</html>
